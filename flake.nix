@@ -18,6 +18,11 @@
         default = sony-headphones-client;
       });
 
+      # Same shape as the other local flakes: nixosModules.<system>.default.
+      nixosModules = forAllSystems (pkgs: {
+        default = import ./module.nix { package = self.packages.${pkgs.system}.default; };
+      });
+
       overlays.default = final: _prev: {
         sony-headphones-client = final.callPackage ./package.nix { };
       };
