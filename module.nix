@@ -1,6 +1,10 @@
 # NixOS module: `programs.sony-headphones-client.enable = true;`
-{ package }:
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.programs.sony-headphones-client;
 in
@@ -9,8 +13,8 @@ in
     enable = lib.mkEnableOption "SonyHeadphonesClient, a desktop client for Sony headphones";
     package = lib.mkOption {
       type = lib.types.package;
-      default = package;
-      defaultText = lib.literalExpression "sony-headphones-client.packages.\${system}.default";
+      default = pkgs.callPackage ./package.nix { };
+      defaultText = lib.literalExpression "pkgs.callPackage ./package.nix { }";
       description = "The SonyHeadphonesClient package to install.";
     };
   };
