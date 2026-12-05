@@ -12,6 +12,17 @@ explains how the two differ.
 nix run github:illia-bobyr/sony-headphones-client
 ```
 
+## Install into a Nix profile
+
+```sh
+nix profile add github:illia-bobyr/sony-headphones-client
+nix profile upgrade sony-headphones-client
+nix profile remove sony-headphones-client
+```
+
+On older Nix versions, use `nix profile install` instead of `nix profile add`.
+Bluetooth (BlueZ) has to be enabled on the host.
+
 ## Use it on NixOS
 
 ```nix
